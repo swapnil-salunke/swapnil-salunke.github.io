@@ -374,6 +374,18 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
 .area.rv.in:hover { transform: translateY(-5px); }
 .area, .grp { transition: transform .25s, box-shadow .25s; }
 @media (prefers-reduced-motion: reduce) { .aurora b { display: none; } }
+/* learning story */
+.story { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 32px; align-items: center; padding: 30px; border-radius: 20px; background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--team); }
+.story h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin-bottom: 12px; }
+.story p { color: var(--muted); margin: 0 0 12px; } .story p:last-child { margin: 0; }
+.story .flow li:last-child { border-color: var(--team); box-shadow: 0 0 22px color-mix(in srgb, var(--team) 35%, transparent); }
+.mini { font-size: 1.15rem; margin: 34px 0 14px; }
+.course { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 0; }
+.course div { position: relative; min-width: 0; padding: 18px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--product); }
+.course dt { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--product); }
+.course dd { margin: 8px 0 0; font-weight: 500; font-size: .95rem; }
+@media (max-width: 860px) { .story { grid-template-columns: minmax(0,1fr); padding: 22px; } .course { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .course { grid-template-columns: minmax(0,1fr); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 
@@ -381,11 +393,11 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
   <b>Swapnil Salunke</b>
   <nav aria-label="Sections">
     <a href="#proof">Proof</a>
-    <a href="#shape">My shape</a>
-    <a href="#building">Building</a>
-    <a href="#learning">Learning</a>
-    <a href="#ai">AI delivery</a>
     <a href="#teams">Teams</a>
+    <a href="#ai">AI delivery</a>
+    <a href="#shape">My shape</a>
+    <a href="#learning">Learning</a>
+    <a href="#building">Building</a>
     <a href="#path">Path</a>
     <a href="#music">Music</a>
     <a href="#contact">Contact</a>
@@ -438,6 +450,35 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
   </div>
   <p class="small" style="margin-top:14px">In more than four years there were fewer than 15 escalations on these apps and none were critical.</p>
 
+  <section class="sec" id="teams">
+    <div class="eyebrow">How I build teams</div>
+    <h2>Clear flows, decisions backed by usage</h2>
+    <p class="sub">What I did differently as a manager, taken from running the Ericsson mobile team.</p>
+    <div class="principles">
+      <div class="principle"><h3>Hire the whole flow</h3><p>I hired all seven engineers, including an automation engineer, so testing was part of the team from the first sprint.</p></div>
+      <div class="principle"><h3>Let the people closest to the work scope it</h3><p>Developers and QA scoped their own stories. QA turned requirements into flows with acceptance tests that the product manager and I reviewed.</p></div>
+      <div class="principle"><h3>Decide with what users actually do</h3><p>Pendo showed most users on iOS 16 or later, so I moved minimum support from iOS 13 to iOS 15 and the team stopped handling edge cases for under 1% of users.</p></div>
+      <div class="principle"><h3>Keep teams from blocking each other</h3><p>Acceptance-test-driven delivery let development, QA and automation work in parallel and ship early.</p></div>
+      <div class="principle"><h3>Use AI where it earns its place</h3><p>AI agents reviewed every pull request and helped draft delivery plans and stakeholder reports. People took over from there.</p></div>
+      <div class="principle"><h3>Stay close to product and UX</h3><p>I worked with the product manager on the roadmap and with UX on flows, and I adopted Apple HIG and Material 3 across the apps.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="ai">
+    <div class="eyebrow">AI-enabled delivery</div>
+    <h2>AI where it saves the team time</h2>
+    <p class="sub">I treat AI as part of how a team ships, not a side experiment. People stay accountable for decisions. Agents take the repeatable work.</p>
+    <div class="ai">
+      <ol class="steps">
+        <li><h3>Plan</h3><p>Agents helped draft delivery plans, so the team started from a clear first version.</p></li>
+        <li><h3>Review</h3><p>AI agents reviewed every pull request before a person did, catching issues early.</p></li>
+        <li><h3>Ship</h3><p>CI/CD and test automation ran the release path for the App Store and Play Store.</p></li>
+        <li><h3>Report</h3><p>Agents helped draft stakeholder reports, so updates stayed regular and cheap to produce.</p></li>
+      </ol>
+      <div class="proof"><b>I build with it myself.</b> The Job Application Tracker is an agent skill that runs in Claude, Codex and Cursor, with GitHub Actions rebuilding its demo and attaching each release. <a href="https://swapnil-salunke.github.io/job-application-tracker/" target="_blank" rel="noopener">Try the live demo</a>.</div>
+    </div>
+  </section>
+
   <section class="sec" id="shape">
     <div class="eyebrow">My shape</div>
     <h2>One deep specialism, a wide field of view</h2>
@@ -445,8 +486,8 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
     <div class="tee">
       <div class="across">
         <article class="area glow" style="--c:var(--c3)"><span>Used at work</span><h3>AI</h3><p>Agents reviewed pull requests and helped draft delivery plans and reports.</p></article>
-        <article class="area glow" style="--c:var(--c4)"><span>Work + learning</span><h3>DevOps</h3><p>I owned CI/CD and test automation for four apps at Ericsson, and keep learning the wider practice.</p></article>
-        <article class="area glow" style="--c:var(--product)"><span>Learning</span><h3>Multicloud</h3><p>Working through cloud and DevOps practice material.</p></article>
+        <article class="area glow" style="--c:var(--c4)"><span>Work + learning</span><h3>DevOps</h3><p>I owned CI/CD and test automation for four apps at Ericsson. Now taking a course on the wider practice.</p></article>
+        <article class="area glow" style="--c:var(--product)"><span>Learning</span><h3>Multicloud</h3><p>Taking a course across AWS, Azure and Google Cloud.</p></article>
         <article class="area glow" style="--c:var(--c5)"><span>Exploring</span><h3>System design</h3><p>Studying how large systems fit together.</p></article>
         <article class="area glow" style="--c:var(--team)"><span>Used at work</span><h3>Product &amp; teams</h3><p>Roadmaps, UX flows, usage data and agile delivery. CSPO.</p></article>
       </div>
@@ -460,6 +501,24 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
         <div class="grp g4 glow" style="--c:var(--team)"><h4>Quality and delivery</h4><ul><li>Mobile CI/CD</li><li>Test automation</li></ul></div>
       </div>
     </div>
+  </section>
+
+  <section class="sec" id="learning">
+    <div class="eyebrow">Always learning</div>
+    <h2>New territory doesn't stop me</h2>
+    <p class="sub">I may not have experience in something yet, but that doesn't stop me from exploring it and getting to know the field. I'm actively learning multicloud, DevOps, AI and mobile technologies, from any source I can.</p>
+    <div class="story">
+      <div>
+        <h3>From the API to what's behind it</h3>
+        <p>As a mobile engineer, my view of the backend used to stop at the API. I knew there was infrastructure somewhere holding the data. I had the API interface and the authentication to reach it, then I used both to make the app work.</p>
+        <p>Cloud and the wider infrastructure side of DevOps were new to me. Now I'm taking a course on multicloud, DevOps and deployments across AWS, Azure and Google Cloud, to learn what happens beyond that API.</p>
+      </div>
+      <ol class="flow" aria-label="From the app to what is behind the API"><li><b>App</b><span>Where my view started</span></li><li><b>API and sign-in</b><span>Where it used to stop</span></li><li><b>What's behind it</b><span>What I'm learning now</span></li></ol>
+    </div>
+    <h3 class="mini">What my course covers</h3>
+    <dl class="course"><div class="glow"><dt>Code and delivery</dt><dd>GitHub, GitLab, Jenkins and similar tools</dd></div><div class="glow"><dt>Containers and orchestration</dt><dd>Docker, Kubernetes</dd></div><div class="glow"><dt>Cloud platforms</dt><dd>AWS, Azure, Google Cloud (including GKE)</dd></div><div class="glow"><dt>Monitoring and dashboards</dt><dd>Grafana and similar tools</dd></div></dl>
+    <h3 class="mini">Where I learn from</h3>
+    <ul class="sources"><li class="glow" style="--c:var(--product)"><b>Books</b><span>Foundations and depth</span></li><li class="glow" style="--c:var(--c3)"><b>Courses</b><span>Structured practice</span></li><li class="glow" style="--c:var(--c4)"><b>Whitepapers</b><span>How and why it works</span></li><li class="glow" style="--c:var(--c5)"><b>Social media</b><span>What is moving right now</span></li><li class="glow" style="--c:var(--team)"><b>Code and building</b><span>Read it, run it, make something</span></li></ul>
   </section>
 
   <section class="sec" id="building">
@@ -528,42 +587,6 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
     </div>
   </section>
 
-  <section class="sec" id="learning">
-    <div class="eyebrow">Always learning</div>
-    <h2>New territory doesn't stop me</h2>
-    <p class="sub">I may not have experience in something yet, but that doesn't stop me from exploring it and getting to know the field. I'm actively learning multicloud, DevOps, AI and mobile technologies, from any source I can.</p>
-    <ul class="sources"><li class="glow" style="--c:var(--product)"><b>Books</b><span>Foundations and depth</span></li><li class="glow" style="--c:var(--c3)"><b>Courses</b><span>Structured practice</span></li><li class="glow" style="--c:var(--c4)"><b>Whitepapers</b><span>How and why it works</span></li><li class="glow" style="--c:var(--c5)"><b>Social media</b><span>What is moving right now</span></li><li class="glow" style="--c:var(--team)"><b>Code and building</b><span>Read it, run it, make something</span></li></ul>
-  </section>
-
-  <section class="sec" id="ai">
-    <div class="eyebrow">AI-enabled delivery</div>
-    <h2>AI where it saves the team time</h2>
-    <p class="sub">I treat AI as part of how a team ships, not a side experiment. People stay accountable for decisions. Agents take the repeatable work.</p>
-    <div class="ai">
-      <ol class="steps">
-        <li><h3>Plan</h3><p>Agents helped draft delivery plans, so the team started from a clear first version.</p></li>
-        <li><h3>Review</h3><p>AI agents reviewed every pull request before a person did, catching issues early.</p></li>
-        <li><h3>Ship</h3><p>CI/CD and test automation ran the release path for the App Store and Play Store.</p></li>
-        <li><h3>Report</h3><p>Agents helped draft stakeholder reports, so updates stayed regular and cheap to produce.</p></li>
-      </ol>
-      <div class="proof"><b>I build with it myself.</b> The Job Application Tracker is an agent skill that runs in Claude, Codex and Cursor, with GitHub Actions rebuilding its demo and attaching each release. <a href="https://swapnil-salunke.github.io/job-application-tracker/" target="_blank" rel="noopener">Try the live demo</a>.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="teams">
-    <div class="eyebrow">How I build teams</div>
-    <h2>Clear flows, decisions backed by usage</h2>
-    <p class="sub">What I did differently as a manager, taken from running the Ericsson mobile team.</p>
-    <div class="principles">
-      <div class="principle"><h3>Hire the whole flow</h3><p>I hired all seven engineers, including an automation engineer, so testing was part of the team from the first sprint.</p></div>
-      <div class="principle"><h3>Let the people closest to the work scope it</h3><p>Developers and QA scoped their own stories. QA turned requirements into flows with acceptance tests that the product manager and I reviewed.</p></div>
-      <div class="principle"><h3>Decide with what users actually do</h3><p>Pendo showed most users on iOS 16 or later, so I moved minimum support from iOS 13 to iOS 15 and the team stopped handling edge cases for under 1% of users.</p></div>
-      <div class="principle"><h3>Keep teams from blocking each other</h3><p>Acceptance-test-driven delivery let development, QA and automation work in parallel and ship early.</p></div>
-      <div class="principle"><h3>Use AI where it earns its place</h3><p>AI agents reviewed every pull request and helped draft delivery plans and stakeholder reports. People took over from there.</p></div>
-      <div class="principle"><h3>Stay close to product and UX</h3><p>I worked with the product manager on the roadmap and with UX on flows, and I adopted Apple HIG and Material 3 across the apps.</p></div>
-    </div>
-  </section>
-
   <section class="sec" id="path">
     <div class="eyebrow">Path</div>
     <h2>Seventeen years of building, mostly iOS</h2>
@@ -590,8 +613,8 @@ h1 { font-size: clamp(2.5rem, 5.8vw, 4.3rem); max-width: none; letter-spacing: -
 
   <footer id="contact">
     <div>
-      <h2>Have a product worth building well?</h2>
-      <p>I work with product, design and engineering from the first idea to the store release. If you have a digital product or solution that needs to be great, or a team that needs to ship it, I would like to hear about it.</p>
+      <h2>Bring me the problem.</h2>
+      <p>I'm looking for an engineering leadership role where I'm given a problem statement and can choose the technologies, teams and strategy to reach the desired outcome. If that's the leader you need, I'd like to talk.</p>
     </div>
     <div class="cta" style="margin:0">
       <a class="btn" href="https://www.linkedin.com/in/swapnilusalunke/" target="_blank" rel="noopener">Start a conversation</a>
